@@ -1,0 +1,49 @@
+/* Seasonal theme. Everything is scoped to html.xmas, which components/Christmas.tsx adds in season only. */
+
+/* Home page palette (original-site.css variables) */
+html.xmas {
+  --navy-950: #07170f;
+  --navy-900: #0d2418;
+  --navy-800: #123022;
+  --navy-700: #18402c;
+  --navy-600: #235238;
+  --teal-600: #b3262e;
+  --teal-500: #e8636a;
+  --teal-400: #f29398;
+  --teal-300: #f2d58a;
+  --paper-dim: #e3ede6;
+  --ink-mute: #b8cbbd;
+  --ring-glow: rgba(214, 57, 66, 0.35);
+}
+html.xmas .marquee { background: linear-gradient(90deg, #a11d27, #d63942); color: #fff; }
+html.xmas .hero .eyebrow::after { content: "🎄 Merry Christmas"; color: #f2d58a; }
+html.xmas .hero .eyebrow { flex-wrap: wrap; row-gap: 6px; }
+html.xmas .site-nav { background: rgba(7, 23, 15, 0.86); }
+html.xmas .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(130, 20, 32, 0.22), rgba(7, 23, 15, 0.72) 92%); }
+
+/* App pages (Tailwind colours) */
+html.xmas body { background-color: #07170f; }
+html.xmas .bg-navy-900 { background-color: #07170f !important; }
+html.xmas .bg-navy-800 { background-color: #123022 !important; }
+html.xmas .bg-navy-700 { background-color: #18402c !important; }
+html.xmas .bg-teal, html.xmas .bg-teal-light { background-color: #c62f38 !important; color: #fff !important; }
+html.xmas [class*="bg-teal/"] { background-color: rgba(214, 57, 66, 0.18) !important; }
+html.xmas .text-teal, html.xmas .text-teal-light { color: #f2d58a !important; }
+html.xmas .text-navy-900.bg-teal { color: #fff !important; }
+html.xmas [class*="border-teal"] { border-color: rgba(217, 169, 78, 0.65) !important; }
+html.xmas .hover\:text-teal:hover { color: #f2d58a !important; }
+
+/* Decorations */
+.xmas-decor { position: fixed; inset: 0; z-index: 100000; overflow: hidden; pointer-events: none; }
+.xmas-lights { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; border-top: 2px solid #2c5a40; }
+.xmas-lights span { width: 8px; height: 11px; border-radius: 50%; margin-top: 1px; animation: xmas-twinkle 1.4s ease-in-out infinite; }
+.xmas-flake { position: absolute; top: -24px; color: #fff; animation: xmas-fall linear infinite; }
+.xmas-sleigh { position: absolute; top: 132px; left: 0; font-size: 24px; white-space: nowrap; animation: xmas-fly 26s linear infinite; }
+
+@keyframes xmas-fall { to { transform: translate3d(40px, 105vh, 0) rotate(360deg); } }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; box-shadow: 0 0 10px 3px currentColor; } 50% { opacity: 0.35; box-shadow: none; } }
+@keyframes xmas-fly { 0% { transform: translateX(-200px); } 55%, 100% { transform: translateX(110vw); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake, .xmas-sleigh { display: none; }
+}

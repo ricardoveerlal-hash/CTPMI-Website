@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Inter, Fraunces } from "next/font/google";
 import { SessionProvider } from "@/lib/session";
+import Christmas from "@/components/Christmas";
+import "./christmas.css";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -43,6 +45,7 @@ export default function RootLayout({
     >
       <body className="font-body min-h-screen">
         <SessionProvider>{children}</SessionProvider>
+        <Christmas />
       </body>
     </html>
   );
