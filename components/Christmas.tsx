@@ -60,7 +60,9 @@ export default function Christmas() {
           ❄
         </span>
       ))}
-      <span className="xmas-sleigh">🦌🦌🛷🎅</span>
+      <span className="xmas-verse">
+        ⭐🎄 “Today in the town of David a Savior has been born to you; he is the Messiah, the Lord.” — Luke 2:11 ✨👑🕊️🎁
+      </span>
     </div>
   );
 }
